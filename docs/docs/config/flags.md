@@ -184,6 +184,13 @@ Constrain kubernetes jobs to nodes with these labels. Name and value are separat
 
 Add tolerations to kubernetes jobs, in the format `key[=value]:effect`. The operator is `Exists` when no value is given, otherwise `Equal`; omit the effect to tolerate all effects for the key. `effect`, when given, must be one of `NoSchedule`, `PreferNoSchedule` or `NoExecute`, e.g. `dedicated=terraform:NoSchedule`. Specify multiple tolerations separated by a comma.
 
+## `--kubernetes-annotations`
+
+* System: `otfd`, `otf-agent`
+* Default: `""`
+
+Set additional annotations on the pods created for kubernetes jobs. Name and value are separated by an equals sign, e.g. `cluster-autoscaler.kubernetes.io/safe-to-evict=false`. Specify multiple annotations separated by a comma. Use this to set the [cluster-autoscaler](https://github.com/kubernetes/autoscaler/blob/master/cluster-autoscaler/FAQ.md#what-types-of-pods-can-prevent-ca-from-removing-a-node) `cluster-autoscaler.kubernetes.io/safe-to-evict` annotation so that in-progress runs are not disrupted by node scale-down.
+
 ## `--kubernetes-ttl-after-finish`
 
 * System: `otfd`, `otf-agent`
