@@ -24,6 +24,10 @@
 - name: OTF_KUBERNETES_TOLERATIONS
   value: {{ . | join "," }}
 {{- end }}
+{{- with .kubernetesAnnotations }}
+- name: OTF_KUBERNETES_ANNOTATIONS
+  value: {{ . | join "," }}
+{{- end }}
 {{- with .kubernetesRequestCPU }}
 - name: OTF_KUBERNETES_REQUEST_CPU
   value: {{ . }}
